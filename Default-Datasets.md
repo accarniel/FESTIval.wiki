@@ -1,6 +1,6 @@
 FESTIval provides datasets to aid in the definition of empirical experiments for evaluating spatial indices. These datasets are classified in two types: 
 
-* **datasets to be indexed:** these datasets are based on real geographic data extracted from [OpenStreetMap](https://wiki.openstreetmap.org/wiki/Main_Page). They are related to Brazil and their descriptions and links to access them are available can be found below.
+* **datasets to be indexed:** these datasets are based on real geographic data extracted from [OpenStreetMap](https://wiki.openstreetmap.org/wiki/Main_Page). They are related to Brazil and their descriptions can be found below.
 * **datasets to form spatial queries:** the goal of these datasets is to provide search objects for the definition of spatial queries (e.g., point queries, range queries). Here, we also provide the algorithms employed for generating these search objects, which are not only randomly generated but also possibly correlated to a dataset.
 
 These datasets have been used by us in our experiments. The research papers resulting from our experiments can be accessed [here](https://github.com/accarniel/FESTIval/wiki/Publications).
