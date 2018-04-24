@@ -13,7 +13,7 @@ They are specified here (please cite this paper if you use one or more dataset):
 
 * [Carniel, A. C.; Ciferri, R. R.; Ciferri, C. D. A. Spatial Datasets for Conducting Experimental Evaluations of Spatial Indices. In Proceedings of the 32nd Brazilian Symposium on Databases (SBBD) - Workshop Dataset Showcase, p. 286-295, 2017.](https://www.researchgate.net/publication/320270968_Spatial_Datasets_for_Conducting_Experimental_Evaluations_of_Spatial_Indices)
 
-##Datasets to be indexed
+## Datasets to be indexed
 
 The majority of these datasets are extracted from the [OpenStreetMap](https://wiki.openstreetmap.org/wiki/Main_Page) by using the tool [Osm2pgsql](https://wiki.openstreetmap.org/wiki/Osm2pgsql). After extracting the data, they are specifically handled to form tables with specific characteristics and contexts. In addition, we also provide some datasets extracted from [IBGE (in portuguese)](https://downloads.ibge.gov.br), which is the official agency responsible for collection of statistical, geographic, cartographic, geodetic and environmental information in Brazil. 
 
