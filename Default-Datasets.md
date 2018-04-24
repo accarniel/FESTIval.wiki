@@ -1,5 +1,3 @@
-# Documentation of the Default Datasets of FESTIval
-
 FESTIval provides datasets to aid in the definition of empirical experiments for evaluating spatial indices. These datasets are classified in two types: 
 
 * **datasets to be indexed:** these datasets are based on real geographic data extracted from [OpenStreetMap](https://wiki.openstreetmap.org/wiki/Main_Page). They are related to Brazil and their descriptions and links to access them are available can be found below.
