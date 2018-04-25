@@ -43,26 +43,26 @@ The generation of the points and rectangles of the aforementioned datasets (_gen
 |---|---|---|
 | _generate_random_point_ | This function generates random points and has the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, and **num** (an integer) is the number of points that will be generated. Additionaly, a name for this generation can be given. | LINK |
 | _generate_random_rect_ | This function generates random rectangles and has the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **perc** (a double) is the percentage value used to define the size of the generated rectangle in relation to base_region, and **num** (an integer) is the number of rectangles that will be generated. Additionaly, a name for this generation can be given. | LINK |
-| _generate_correlated_point_ | This function generates correlated points and has the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **target_table** and **target_geo** (text values) are the table and the geometric column used as basis to generate the correlated objects, and **num** (an integer) is the number of objects that will be generated. | `select generate_correlated_point((select geom from brazil_extent limit 1), 'brazil_buildings2016', 'way', 100);` | LINK |
+| _generate_correlated_point_ | This function generates correlated points and has the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **target_table** and **target_geo** (text values) are the table and the geometric column used as basis to generate the correlated objects, and **num** (an integer) is the number of objects that will be generated. | LINK |
 | _generate_correlated_qws2irqs_ and _generate_correlated_qws2crqs_ | These functions generate correlated rectangles by considering the correlations of intersection and contaiment respectively. They have the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **perc** (a double) is the percentage value used to define the size of the generated rectangle in relation to base_region, **target_table** and **target_geo** (text values) are the table and the geometric column used as basis to generate the correlated objects, and **num** (an integer) is the number of objects that will be generated. | LINK |
 
 ### Examples
 
 In this query, we are generating 100 random points that intersects the minimum bounding rectangle of Brazil (stored in the relational table _brazil_extent_):
 
-`select generate_random_point((select geom from brazil_extent limit 1), 100);` 
+`SELECT generate_random_point((SELECT geom FROM brazil_extent), 100);` 
 
 Next, we are generating 100 random rectangles with 0.001% of the size of the minimum bounding rectangle of Brazil (stored in the relational table _brazil_extent_):
 
-`select generate_random_rect((select geom from brazil_extent limit 1), 0.001, 100);` 
+`SELECT generate_random_rect((SELECT geom FROM brazil_extent), 0.001, 100);` 
 
 In the following query, we are generating 100 rectangles with 0.01% of the size of the minimum bounding rectangle of Brazil (stored in the relational table _brazil_extent_). In addition, we guarantee that each generated rectangle intersects at least one spatial object stored in the column _way_ of the relational table _brazil_buildings2017_:
 
-`select generate_correlated_qws2irqs((select geom from brazil_extent limit 1), 0.01, 'brazil_buildings2017', 'way', 100);`
+`SELECT generate_correlated_qws2irqs((SELECT geom FROM brazil_extent), 0.01, 'brazil_buildings2017', 'way', 100);`
 
 In the following query, we are generating 100 rectangles with 0.1% of the size of the minimum bounding rectangle of Brazil (stored in the relational table _brazil_extent_). In addition, we guarantee that each generated rectangle contains at least one spatial object stored in the column _way_ of the relational table _brazil_buildings2017_:
 
-`select generate_correlated_qws2crqs((select geom from brazil_extent limit 1), 0.1, 'brazil_buildings2017', 'way', 100);` 
+`SELECT generate_correlated_qws2crqs((SELECT geom FROM brazil_extent), 0.1, 'brazil_buildings2017', 'way', 100);` 
 
 The table brazil_extent, used in our examples, can be accessed here.
 
