@@ -41,10 +41,10 @@ The generation of the points and rectangles of the aforementioned datasets (_gen
 
 | Algorithm | Short Description | Link |
 |---|---|---|
-| _generate_random_point_ | This function generates random points and has the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, and **num** (an integer) is the number of points that will be generated. Additionaly, a name for this generation can be given. | LINK |
-| _generate_random_rect_ | This function generates random rectangles and has the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **perc** (a double) is the percentage value used to define the size of the generated rectangle in relation to base_region, and **num** (an integer) is the number of rectangles that will be generated. Additionaly, a name for this generation can be given. | LINK |
-| _generate_correlated_point_ | This function generates correlated points and has the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **target_table** and **target_geo** (text values) are the table and the geometric column used as basis to generate the correlated objects, and **num** (an integer) is the number of objects that will be generated. | LINK |
-| _generate_correlated_qws2irqs_ and _generate_correlated_qws2crqs_ | These functions generate correlated rectangles by considering the correlations of intersection and contaiment respectively. They have the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **perc** (a double) is the percentage value used to define the size of the generated rectangle in relation to base_region, **target_table** and **target_geo** (text values) are the table and the geometric column used as basis to generate the correlated objects, and **num** (an integer) is the number of objects that will be generated. | LINK |
+| _generate_random_point_ | This function generates random points and has the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, and **num** (an integer) is the number of points that will be generated. | [SQL code](https://github.com/accarniel/FESTIval/blob/master/generation%20of%20search%20objects/generate_random_point.sql) |
+| _generate_random_rect_ | This function generates random rectangles and has the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **perc** (a double) is the percentage value used to define the size of the generated rectangle in relation to base_region, and **num** (an integer) is the number of rectangles that will be generated. | [SQL code](https://github.com/accarniel/FESTIval/blob/master/generation%20of%20search%20objects/generate_random_rect.sql) |
+| _generate_correlated_point_ | This function generates correlated points and has the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **target_table** and **target_geo** (text values) are the table and the geometric column used as basis to generate the correlated objects, and **num** (an integer) is the number of objects that will be generated. | [SQL code](https://github.com/accarniel/FESTIval/blob/master/generation%20of%20search%20objects/generate_correlated_point.sql) |
+| _generate_correlated_qws2irqs_ and _generate_correlated_qws2crqs_ | These functions generate correlated rectangles by considering the correlations of intersection and contaiment respectively. They have the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **perc** (a double) is the percentage value used to define the size of the generated rectangle in relation to base_region, **target_table** and **target_geo** (text values) are the table and the geometric column used as basis to generate the correlated objects, and **num** (an integer) is the number of objects that will be generated. | [SQL code](https://github.com/accarniel/FESTIval/blob/master/generation%20of%20search%20objects/generate_correlated_rect.sql) |
 
 ### Examples
 
@@ -56,11 +56,18 @@ Next, we are generating 100 random rectangles with 0.001% of the size of the min
 
 `SELECT generate_random_rect((SELECT geom FROM brazil_extent), 0.001, 100);` 
 
-In the following query, we are generating 100 rectangles with 0.01% of the size of the minimum bounding rectangle of Brazil (stored in the relational table _brazil_extent_). In addition, we guarantee that each generated rectangle intersects at least one spatial object stored in the column _way_ of the relational table _brazil_buildings2017_:
+The text value 'ALL' will be stored in the column _dataset_ of the relational tables _generated_point_ and _generated_rectangle_ after the execution of the two previous SQL queries, indicating that the generated points and rectangles can be used for any dataset. This is done because the points and rectangles are random. However, you can change the value of _dataset_ by issuing SQL UPDATES accordingly, or by passing a last parameter on these functions. For instance, the value 'brazil_buildings2016' is stored in the column _dataset_ in both of the tables, as follows:
+
+`SELECT generate_random_point((SELECT geom FROM brazil_extent), 100, 'brazil_buildings2016');` 
+
+`SELECT generate_random_rect((SELECT geom FROM brazil_extent), 0.001, 100, 'brazil_buildings2016');` 
+
+
+In the following query, we are generating 100 rectangles with 0.01% of the size of the minimum bounding rectangle of Brazil (stored in the relational table _brazil_extent_). In addition, we guarantee that each generated rectangle intersects at least one spatial object stored in the column _way_ of the relational table _brazil_buildings2017_ (here the _dataset_ assumes the same value of the third parameter):
 
 `SELECT generate_correlated_qws2irqs((SELECT geom FROM brazil_extent), 0.01, 'brazil_buildings2017', 'way', 100);`
 
-In the following query, we are generating 100 rectangles with 0.1% of the size of the minimum bounding rectangle of Brazil (stored in the relational table _brazil_extent_). In addition, we guarantee that each generated rectangle contains at least one spatial object stored in the column _way_ of the relational table _brazil_buildings2017_:
+In the following query, we are generating 100 rectangles with 0.1% of the size of the minimum bounding rectangle of Brazil (stored in the relational table _brazil_extent_). In addition, we guarantee that each generated rectangle contains at least one spatial object stored in the column _way_ of the relational table _brazil_buildings2017_ (here the _dataset_ assumes the same value of the third parameter):
 
 `SELECT generate_correlated_qws2crqs((SELECT geom FROM brazil_extent), 0.1, 'brazil_buildings2017', 'way', 100);` 
 
