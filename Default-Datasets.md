@@ -71,6 +71,6 @@ In the following query, we are generating 100 rectangles with 0.1% of the size o
 
 `SELECT generate_correlated_qws2crqs((SELECT geom FROM brazil_extent), 0.1, 'brazil_buildings2017', 'way', 100);` 
 
-The table brazil_extent, used in our examples, can be accessed here.
+The table brazil_extent, used in our examples, can be accessed [here](https://github.com/accarniel/FESTIval/blob/master/generation%20of%20search%20objects/brazil_extent.sql).
 
 Please, feel free to use these algorithms to generate more random and correlated search objects, including search objects for other datasets that are not included in FESTIval.
