@@ -20,7 +20,7 @@ FESTIval also provides support to evaluate spatial indices by using flash simula
 
 To facilitate the execution of experiments, FESTIval provides default spatial datasets. These datasets are available [here](http://gbd.dc.ufscar.br/festival/datasets.html) and are specified in:
 
-* [Carniel, A. C.; Ciferri, R. R.; Ciferri, C. D. A. Spatial Datasets for Conducting Experimental Evaluations of Spatial Indices. In Proceedings of the 32nd Brazilian Symposium on Databases (SBBD) - Workshop Dataset Showcase, p. 286-295, 2017.](https://www.researchgate.net/publication/320270968_Spatial_Datasets_for_Conducting_Experimental_Evaluations_of_Spatial_Indices)
+* [Carniel, A. C.; Ciferri, R. R.; Ciferri, C. D. A. Spatial Datasets for Conducting Experimental Evaluations of Spatial Indices. In Proceedings of the Satellite Events of the 32nd Brazilian Symposium on Databases (SBBD) - Workshop Dataset Showcase, p. 286-295, 2017.](https://www.researchgate.net/publication/320270968_Spatial_Datasets_for_Conducting_Experimental_Evaluations_of_Spatial_Indices)
 
 Originally, FESTIval has been developed in the context of a PhD work. The main goals of this PhD work is detailed in:
 
