@@ -1,6 +1,6 @@
 The first version of FESTIval was published in:
 
-* [Carniel, A. C.; Ciferri, R. R.; Ciferri, C. D. A. Experimental Evaluation of Spatial Indices with FESTIval. In Proceedings of the Satellite Events of the 31st Brazilian Symposium on Databases (SBBD), p. 123–128, 2016.](https://www.researchgate.net/publication/310295040_Experimental_Evaluation_of_Spatial_Indices_with_FESTIval)
+* [Carniel, A. C.; Ciferri, R. R.; Ciferri, C. D. A. Experimental Evaluation of Spatial Indices with FESTIval. In Proceedings of the Satellite Events of the 31st Brazilian Symposium on Databases (SBBD) - Demonstration Track, p. 123–128, 2016.](https://www.researchgate.net/publication/310295040_Experimental_Evaluation_of_Spatial_Indices_with_FESTIval)
 
 This version only encompasses the implementation of the following disk-based spatial indices: R-tree and R*-tree.
 
@@ -22,6 +22,6 @@ To facilitate the execution of experiments, FESTIval provides default spatial da
 
 * [Carniel, A. C.; Ciferri, R. R.; Ciferri, C. D. A. Spatial Datasets for Conducting Experimental Evaluations of Spatial Indices. In Proceedings of the Satellite Events of the 32nd Brazilian Symposium on Databases (SBBD) - Workshop Dataset Showcase, p. 286-295, 2017.](https://www.researchgate.net/publication/320270968_Spatial_Datasets_for_Conducting_Experimental_Evaluations_of_Spatial_Indices)
 
-Originally, FESTIval has been developed in the context of a PhD work. The main goals of this PhD work is detailed in:
+Originally, FESTIval has been developed in the context of a Ph.D. work. The main goals of this Ph.D. work are detailed in:
 
-* [Carniel, A. C.; Ciferri, R. R.; Ciferri, C. D. A. Spatial Indexing in Flash Memories: Proposal of an Efficient and Robust Spatial Index with Durability. In Proceedings of the Satellite Events of the 31st Brazilian Symposium on Databases (SBBD), p. 66-73, 2016.](http://sbbd2016.fpc.ufba.br/sbbd2016/wtdbd/wtdbd-2016_paper_8.pdf)
+* [Carniel, A. C.; Ciferri, R. R.; Ciferri, C. D. A. Spatial Indexing in Flash Memories: Proposal of an Efficient and Robust Spatial Index with Durability. In Proceedings of the Satellite Events of the 31st Brazilian Symposium on Databases (SBBD) - Workshop of Thesis and Master Dissertations in Databases, p. 66-73, 2016.](http://sbbd2016.fpc.ufba.br/sbbd2016/wtdbd/wtdbd-2016_paper_8.pdf)
