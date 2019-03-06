@@ -46,6 +46,14 @@ The generation of the points and rectangles of the aforementioned datasets (_gen
 | _generate_correlated_point_ | This function generates correlated points and has the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **target_table** and **target_geo** (text values) are the table and the geometric column used as basis to generate the correlated objects, and **num** (an integer) is the number of objects that will be generated. | [SQL code](https://github.com/accarniel/FESTIval/blob/master/generation%20of%20search%20objects/generate_correlated_point.sql) |
 | _generate_correlated_qws2irqs_ and _generate_correlated_qws2crqs_ | These functions generate correlated rectangles by considering the correlations of intersection and contaiment respectively. They have the following parameters: **base_region** (a geometry object) is the total extent used in the generation of rectangles, **perc** (a double) is the percentage value used to define the size of the generated rectangle in relation to base_region, **target_table** and **target_geo** (text values) are the table and the geometric column used as basis to generate the correlated objects, and **num** (an integer) is the number of objects that will be generated. | [SQL code](https://github.com/accarniel/FESTIval/blob/master/generation%20of%20search%20objects/generate_correlated_rect.sql) |
 
+### Definition of the datasets to form spatial queries
+
+If you are interested in creating your own datasets by using the aforementioned scripts, you have to create the relational tables as follows:
+
+`create table generated_rectangle (id serial, geom geometry, percentage double precision, type text, is_correlated boolean, dataset text default 'ALL');`
+
+`create table generated_point (id serial, geom geometry, is_correlated boolean, dataset text default 'ALL');`
+
 ### Examples
 
 In this query, we are generating 100 random points that intersects the minimum bounding rectangle of Brazil (stored in the relational table _brazil_extent_):
